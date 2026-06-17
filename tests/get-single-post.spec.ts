@@ -1,0 +1,36 @@
+import {test, expect, request } from "@playwright/test";
+
+test("Retrieve a single post by valid id", async ({request}) => {
+    const response = await request.get("https://jsonplaceholder.typicode.com/posts/1");
+
+    await expect(response.status()).toBe(200);
+
+    const firstPost = await response.json();
+
+    //id must === 1
+    //userId must === 1
+    //assert body is an object, not array
+    //assert non-empty/non-null title and body
+    await expect(firstPost.id).toEqual(1);
+    await expect(firstPost.userId).toEqual(1);
+
+    await expect(firstPost.body).not.toBe(null);
+    await expect(typeof firstPost.body).toBe("string");
+
+    await expect(firstPost.title).not.toBe(null);
+    await expect(typeof firstPost.title).toBe("string");
+
+    console.log("First data point :", firstPost);
+});
+
+test("Request non-existent id returns 404", async({request}) => {
+    const response = await request.get("https://jsonplaceholder.typicode.com/posts/101");
+
+    await expect(response.status()).toBe(404);
+
+    const post = await response.json();
+
+    console.log(post);
+
+    await expect(post).toStrictEqual({});
+});

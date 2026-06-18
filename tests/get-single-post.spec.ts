@@ -34,3 +34,11 @@ test("Request non-existent id returns 404", async({request}) => {
 
     await expect(post).toStrictEqual({});
 });
+
+test("Non-numeric id returns 404", async ({request}) => {
+    //this one is questionable...
+    const response = await request.get("https://jsonplaceholder.typicode.com/posts/abd");
+
+    await expect(response.status()).toBe(404);
+    await expect(response.status()).not.toBe(500);
+})

@@ -89,4 +89,4 @@ test("Post ids are sequential from 1 to 100", async({request}) => {
     for (let i = 0; i <= 100; i++) {
         await expect(posts[i].id).toEqual(i+1);
     }
-})
+});

@@ -42,3 +42,17 @@ test("Non-numeric id returns 404", async ({request}) => {
     await expect(response.status()).toBe(404);
     await expect(response.status()).not.toBe(500);
 })
+
+test("Boundaries id=1 and id=100 return valid posts", async ({request}) =>{
+    const response1 = await request.get("https://jsonplaceholder.typicode.com/posts/1");
+    const response100 = await request.get("https://jsonplaceholder.typicode.com/posts/100");
+
+    const post1 = await response1.json();
+    const post100 = await response100.json();
+
+    await expect(post1.id).toBe(1)
+    await expect(post100.id).toBe(100)
+
+    await expect(response1.status()).toBe(200);
+    await expect(response100.status()).toBe(200);
+})

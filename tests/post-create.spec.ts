@@ -22,3 +22,11 @@ test("Create new post with valid payload", async ({request}) => {
     await expect(typeof body.id).toBe("number"); //ask why they don't put await in front of these expects
     await expect(body.id).toBeGreaterThan(0);
 })
+
+test("Create post with empty body still returns 201", async ({request}) => {
+    const newPost = {};
+    const response = await request.post("https://jsonplaceholder.typicode.com/posts", {data: newPost});
+
+    expect(response.status()).toBe(201);
+
+})

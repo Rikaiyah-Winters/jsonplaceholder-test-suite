@@ -36,4 +36,4 @@ test("PATCH with no changed fields still returns 200", async ({request}) =>{
     expect(responsePatch.status()).toBe(200);
     expect(newTitle).toBe(existingTitle);
 
-})
+});
